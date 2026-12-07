@@ -14,11 +14,13 @@ button0.addEventListener("click", () => {
   increaseNumber(increasePerClick);
   updateNumber();
   scoreCheck();
+  updateColor();
 });  //Code runs here.
 
 resetButton.addEventListener("click", () => {
 resetGame();
 updateNumber();
+updateColor()
 });
 
 button0.addEventListener("mouseover", () => {
@@ -41,10 +43,26 @@ function changeText() {
 function scoreCheck() {
   if (count>=winningScore) {
     text.innerText = "You Win!";
+    button0.disabled=true;
   }
 }
 
 function resetGame() {
-count=0;
+  count=0;
+  resetButton.diasabled=false;
+  text.innerText = "Click Me!";
 }
 
+function updateColor() {
+  if (count >= winningScore) {
+    text.style.color = "green";
+  } else if (count >= 7500) {
+    text.style.color = "red";
+  } else if (count >= 5000) {
+    text.style.color = "orange";
+  } else if (count >= 2500) {
+    text.style.color = "purple";
+  } else {
+    text.style.color = "black";
+  }
+}
