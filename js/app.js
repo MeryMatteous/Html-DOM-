@@ -6,6 +6,7 @@ const winningScore=10000;
 //References
 const text = document.getElementById("text");
 const button0 = document.getElementById("button0");
+const resetButton = document.getElementById("buttonReset");
 
 // Events
 button0.addEventListener("click", () => {
@@ -14,6 +15,11 @@ button0.addEventListener("click", () => {
   updateNumber();
   scoreCheck();
 });  //Code runs here.
+
+resetButton.addEventListener("click", () => {
+resetGame();
+updateNumber();
+});
 
 button0.addEventListener("mouseover", () => {
   console.log("mouseover");
@@ -38,4 +44,7 @@ function scoreCheck() {
   }
 }
 
+function resetGame() {
+count=0;
+}
 
