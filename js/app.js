@@ -2,13 +2,23 @@
 let count= 0;
 let increasePerClick=500;
 const winningScore=10000;
+let entries:=[]; //Array
+
 
 //References
 const text = document.getElementById("text");
 const button0 = document.getElementById("button0");
 const resetButton = document.getElementById("buttonReset");
+const textInput = document.getElementById("textInput");
+const warning = document.getElementById("warning");
+const saveButton = document.getElementById("saveButton");
 
 // Events
+saveButton.addEventListener("click", () =>{
+  storeInput();
+  showInput();
+});
+
 button0.addEventListener("click", () => {
   changeText();
   increaseNumber(increasePerClick);
@@ -18,17 +28,34 @@ button0.addEventListener("click", () => {
 });  //Code runs here.
 
 resetButton.addEventListener("click", () => {
-resetGame();
-updateNumber();
-updateColor()
+  resetGame();
+  updateNumber();
+  updateColor()
 });
 
 button0.addEventListener("mouseover", () => {
   console.log("mouseover");
 });
 
+textInput.addEventListener("focusout", () =>{
+  console.log(checkInput(textInput.value));
+
+  if(checkInput(textInput.value)){
+        warning.innerText = "Invalid!"
+  else
+    warning.innerText = "!";
+  }
+});
+
 
 //Functions
+function checkInput(personnummer){
+  let warningText:document.createElement(tagName:"p");
+  warningText.innerHTML=>"personnummer";
+  return personnummer.length === 10 || personnummer.length === 12;
+}
+
+}
 function increaseNumber(increment) {
   count+= increment;
 }
@@ -66,3 +93,11 @@ function updateColor() {
     text.style.color = "black";
   }
 }
+function storeInput(){
+  entries.push(textInput.value);
+}
+
+function showInput(){
+  entries.forEach(entry)=>{
+    console.log(entry);
+  });
